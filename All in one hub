@@ -46,8 +46,11 @@ KeySection:NewTextBox("Enter Key", "Type the key here", function(input)
             loadstring(game:HttpGet("https://raw.githubusercontent.com/MiniPibble/Hamshesh-/refs/heads/main/StealABrainrotMenuV3"))()
             print("Revul Hub Duel Loaded")
         end)
+
         Section1:NewButton("Chilli Hub", "ButtonInfo", function()
-                    loadstring(game:HttpGet("https://pastefy.app/3P0o3D66/raw", true))()
+            loadstring(game:HttpGet("https://pastefy.app/3P0o3D66/raw", true))()
+            print("Chilli Hub Loaded")
+        end) -- ✅ this was missing before
 
         local Tab2 = Window:NewTab("Kick a Lucky Block")
         local Section2 = Tab2:NewSection("Scripts")
@@ -62,14 +65,15 @@ KeySection:NewTextBox("Enter Key", "Type the key here", function(input)
             print("Big Foot Loaded")
         end)
 
-        -- ✅ Corrected: Cyraa Hub button added to Section2
-        Section2:NewButton("fartez Hub", "ButtonInfo", function()
+        Section2:NewButton("Fartez Hub", "ButtonInfo", function()
             loadstring(game:HttpGet("https://raw.githubusercontent.com/fartez127-design/FARTEZHUB/refs/heads/main/FARTEZHUBXKickaLuckyBlock"))()
             print("Fartez Hub Loaded")
         end)
 
-         Section2:NewButton("Stree Hub", "Button Info", function()     
-              loadstring(game:HttpGet("https://raw.githubusercontent.com/create-stree/STREE-HUB/refs/heads/main/Loader/Main.lua", true))()              
+        Section2:NewButton("Stree Hub", "ButtonInfo", function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/create-stree/STREE-HUB/refs/heads/main/Loader/Main.lua", true))()
+            print("Stree Hub Loaded")
+        end)
         -- === End Hub Code ===
 
     else
