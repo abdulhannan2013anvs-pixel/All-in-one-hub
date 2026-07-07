@@ -2,8 +2,14 @@
 local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
 local Window = Library.CreateLib("All in one hub script", "Ocean")
 
--- Fetch the key from Pastebin (raw link!)
-local CorrectKey = game:HttpGet("https://pastebin.com/raw/VRvES4rJ")
+-- Fetch the key from Pastebin (raw link!) and trim whitespace
+local CorrectKey = string.gsub(game:HttpGet("https://pastebin.com/raw/VRvES4rJ"), "%s+", "")
+
+-- Try to load saved key
+local SavedKey
+if isfile and readfile and isfile("SavedHubKey.txt") then
+    SavedKey = string.gsub(readfile("SavedHubKey.txt"), "%s+", "")
+end
 
 -- Key Tab
 local KeyTab = Window:NewTab("Key System")
@@ -22,62 +28,118 @@ KeySection:NewButton("Get Key (Pastebin)", "Copies the key link to clipboard", f
     end
 end)
 
+-- Function to show banner
+local function ShowBanner(message)
+    local player = game.Players.LocalPlayer
+    local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+    gui.Name = "UnlockBanner"
+
+    local frame = Instance.new("Frame", gui)
+    frame.Size = UDim2.new(1, 0, 0.15, 0)
+    frame.Position = UDim2.new(0, 0, -0.15, 0)
+    frame.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+
+    local label = Instance.new("TextLabel", frame)
+    label.Size = UDim2.new(1, 0, 1, 0)
+    label.BackgroundTransparency = 1
+    label.TextColor3 = Color3.fromRGB(255, 255, 255)
+    label.TextScaled = true
+    label.Font = Enum.Font.SourceSansBold
+    label.Text = message
+
+    local TweenService = game:GetService("TweenService")
+    local goal = {Position = UDim2.new(0, 0, 0, 0)}
+    local tweenInfo = TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+    local tween = TweenService:Create(frame, tweenInfo, goal)
+    tween:Play()
+
+    game:GetService("Debris"):AddItem(gui, 5)
+end
+
+-- Function to unlock hub
+local function UnlockHub()
+    StatusLabel:UpdateLabel("Status: 🔓 Correct key entered!")
+    ShowBanner("🎉 Hub Unlocked!")
+
+    -- === Tab 1: Steal a Brainrot ===
+    local Tab1 = Window:NewTab("Steal a Brainrot")
+    local Section1 = Tab1:NewSection("Scripts")
+
+    Section1:NewButton("Kurd Hub", "ButtonInfo", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/dontasklol/Stealingurbrainrots/refs/heads/main/Kurd%20hub"))()
+        StatusLabel:UpdateLabel("✅ Kurd Hub Loaded")
+    end)
+
+    Section1:NewButton("Hulk Hub", "ButtonInfo", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/panelhenil-oss/HULK/refs/heads/main/HULK.txt"))()
+        StatusLabel:UpdateLabel("✅ Hulk Hub Loaded")
+    end)
+
+    Section1:NewButton("Revul Hub Duel", "ButtonInfo", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/MiniPibble/Hamshesh-/refs/heads/main/StealABrainrotMenuV3"))()
+        StatusLabel:UpdateLabel("✅ Revul Hub Duel Loaded")
+    end)
+
+    Section1:NewButton("Chilli Hub", "ButtonInfo", function()
+        loadstring(game:HttpGet("https://pastefy.app/3P0o3D66/raw", true))()
+        StatusLabel:UpdateLabel("✅ Chilli Hub Loaded")
+    end)
+
+    -- === Tab 2: Kick a Lucky Block ===
+    local Tab2 = Window:NewTab("Kick a Lucky Block")
+    local Section2 = Tab2:NewSection("Scripts")
+
+    Section2:NewButton("Kick a Lucky Block (Tora is me)", "ButtonInfo", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/gumanba/Scripts/main/KickaLuckyBlock"))()
+        StatusLabel:UpdateLabel("✅ Kick a Lucky Block Loaded")
+    end)
+
+    Section2:NewButton("Big Foot", "ButtonInfo", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/hanniii1/Loader/refs/heads/main/BFLoader.lua"))()
+        StatusLabel:UpdateLabel("✅ Big Foot Loaded")
+    end)
+
+    Section2:NewButton("Fartez Hub", "ButtonInfo", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/fartez127-design/FARTEZHUB/refs/heads/main/FARTEZHUBXKickaLuckyBlock"))()
+        StatusLabel:UpdateLabel("✅ Fartez Hub Loaded")
+    end)
+
+    Section2:NewButton("Stree Hub", "ButtonInfo", function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/create-stree/STREE-HUB/refs/heads/main/Loader/Main.lua", true))()
+        StatusLabel:UpdateLabel("✅ Stree Hub Loaded")
+    end)
+
+    -- === Tab 3: Racket Rivals ===
+    local RivalsTab = Window:NewTab("Racket Rivals")
+    local RivalsSection = RivalsTab:NewSection("Scripts")
+
+    RivalsSection:NewButton("Script RBX", "Loads Racket Rivals hub script", function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/ScriptsRBXdotCom/scripts/refs/heads/main/racketrivals'))()
+        StatusLabel:UpdateLabel("✅ Racket Rivals Hub Loaded")
+    end)
+
+    RivalsSection:NewButton("Legend Hub", "Example auto play script", function()
+        loadstring(game:HttpGet("https://pastefy.app/ULaWpxKm/raw"))()
+        StatusLabel:UpdateLabel("✅ Auto Play Loaded")
+    end)
+end
+
 -- Textbox for entering the key
 KeySection:NewTextBox("Enter Key", "Type the key here", function(input)
+    input = string.gsub(input, "%s+", "")
     if input == CorrectKey then
         StatusLabel:UpdateLabel("Status: 🔓 Correct key entered!")
-        print("Correct key entered! Loading hub...")
-
-        -- === Your Hub Code ===
-        local Tab1 = Window:NewTab("Steal a Brainrot")
-        local Section1 = Tab1:NewSection("Scripts")
-
-        Section1:NewButton("Kurd Hub", "ButtonInfo", function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/dontasklol/Stealingurbrainrots/refs/heads/main/Kurd%20hub"))()
-            print("Kurd Hub Loaded")
-        end)
-
-        Section1:NewButton("Hulk Hub", "ButtonInfo", function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/panelhenil-oss/HULK/refs/heads/main/HULK.txt"))()
-            print("Hulk Hub Loaded")
-        end)
-
-        Section1:NewButton("Revul Hub Duel", "ButtonInfo", function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/MiniPibble/Hamshesh-/refs/heads/main/StealABrainrotMenuV3"))()
-            print("Revul Hub Duel Loaded")
-        end)
-
-        Section1:NewButton("Chilli Hub", "ButtonInfo", function()
-            loadstring(game:HttpGet("https://pastefy.app/3P0o3D66/raw", true))()
-            print("Chilli Hub Loaded")
-        end) -- ✅ this was missing before
-
-        local Tab2 = Window:NewTab("Kick a Lucky Block")
-        local Section2 = Tab2:NewSection("Scripts")
-
-        Section2:NewButton("Kick a Lucky Block (Tora is me)", "ButtonInfo", function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/gumanba/Scripts/main/KickaLuckyBlock"))()
-            print("Kick a Lucky Block Loaded")
-        end)
-
-        Section2:NewButton("Big Foot", "ButtonInfo", function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/hanniii1/Loader/refs/heads/main/BFLoader.lua"))()
-            print("Big Foot Loaded")
-        end)
-
-        Section2:NewButton("Fartez Hub", "ButtonInfo", function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/fartez127-design/FARTEZHUB/refs/heads/main/FARTEZHUBXKickaLuckyBlock"))()
-            print("Fartez Hub Loaded")
-        end)
-
-        Section2:NewButton("Stree Hub", "ButtonInfo", function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/create-stree/STREE-HUB/refs/heads/main/Loader/Main.lua", true))()
-            print("Stree Hub Loaded")
-        end)
-        -- === End Hub Code ===
-
+        if writefile then
+            writefile("SavedHubKey.txt", input) -- save key locally
+        end
+        UnlockHub()
     else
         StatusLabel:UpdateLabel("Status: ❌ Wrong key! Try again.")
         print("Wrong key! Try again.")
     end
 end)
+
+-- Auto-unlock if saved key matches
+if SavedKey and SavedKey == CorrectKey then
+    UnlockHub()
+end
